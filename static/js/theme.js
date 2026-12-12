@@ -1,7 +1,7 @@
-(function () {
+﻿(function () {
   const body = document.body;
   const btn = document.getElementById("themeToggle");
-  const saved = localStorage_safe_get("verifact-theme") || "dark";
+  const saved = localStorage_safe_get("Fake News Detection-theme") || "dark";
   body.setAttribute("data-theme", saved);
 
   if (btn) {
@@ -9,7 +9,7 @@
       const current = body.getAttribute("data-theme");
       const next = current === "dark" ? "light" : "dark";
       body.setAttribute("data-theme", next);
-      localStorage_safe_set("verifact-theme", next);
+      localStorage_safe_set("Fake News Detection-theme", next);
     });
   }
 

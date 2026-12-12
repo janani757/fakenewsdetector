@@ -1,12 +1,12 @@
-{% extends "base.html" %}
-{% block title %}How it works — VeriFact{% endblock %}
+﻿{% extends "base.html" %}
+{% block title %}How it works â€” Fake News Detection{% endblock %}
 {% block content %}
 
 <section class="page-header">
   <div class="section-inner">
     <span class="eyebrow">Methodology</span>
     <h1>How the model actually works.</h1>
-    <p class="lead">No black box — here's the full pipeline, from raw text to verdict.</p>
+    <p class="lead">No black box â€” here's the full pipeline, from raw text to verdict.</p>
   </div>
 </section>
 
@@ -20,7 +20,7 @@
           <h3>Dataset</h3>
           <p>
             The model is trained on the <strong>ISOT Fake and Real News
-            Dataset</strong> — roughly 45,000 labeled articles: ~23,000
+            Dataset</strong> â€” roughly 45,000 labeled articles: ~23,000
             fabricated / hyperpartisan articles collected from flagged
             unreliable sites, and ~21,000 real Reuters wire articles. Each
             row is just <code>text</code> + <code>label</code> (REAL or FAKE).
@@ -36,8 +36,8 @@
           <ul class="check-list">
             <li>Lowercase everything</li>
             <li>Strip URLs, HTML tags, punctuation and numbers</li>
-            <li>Remove English stopwords (<em>"the", "is", "at"</em>...) — they carry no signal</li>
-            <li>Lemmatize remaining words (<em>"running" → "run"</em>) so related word forms count as the same feature</li>
+            <li>Remove English stopwords (<em>"the", "is", "at"</em>...) â€” they carry no signal</li>
+            <li>Lemmatize remaining words (<em>"running" â†’ "run"</em>) so related word forms count as the same feature</li>
           </ul>
         </div>
       </div>
@@ -48,10 +48,10 @@
           <h3>TF-IDF vectorization</h3>
           <p>
             Cleaned text is converted into numbers using
-            <strong>TF-IDF (Term Frequency–Inverse Document Frequency)</strong>.
+            <strong>TF-IDF (Term Frequencyâ€“Inverse Document Frequency)</strong>.
             It scores each word (and word pair) by how often it appears in
             an article, discounted by how common it is across <em>all</em>
-            articles — so distinctive, telling words (like sensational
+            articles â€” so distinctive, telling words (like sensational
             phrasing) matter more than generic ones. The vectorizer keeps
             the top 5,000 unigram + bigram features.
           </p>
@@ -66,7 +66,7 @@
           <div class="model-compare">
             <div class="model-card">
               <h4>Logistic Regression</h4>
-              <p>Learns a weighted combination of word features. Outputs well-calibrated probabilities — used for the confidence score shown on the Detect page.</p>
+              <p>Learns a weighted combination of word features. Outputs well-calibrated probabilities â€” used for the confidence score shown on the Detect page.</p>
             </div>
             <div class="model-card">
               <h4>Multinomial Naive Bayes</h4>
@@ -77,7 +77,7 @@
               <p>An online linear model (similar to a linear SVM) that's especially common in fake-news-detection literature.</p>
             </div>
           </div>
-          <p>The best-performing model on the test set — typically Logistic Regression — is saved and deployed. Exact numbers for this build are on the <a href="{{ url_for('analytics') }}">Analytics page</a>.</p>
+          <p>The best-performing model on the test set â€” typically Logistic Regression â€” is saved and deployed. Exact numbers for this build are on the <a href="{{ url_for('analytics') }}">Analytics page</a>.</p>
         </div>
       </div>
 
@@ -102,7 +102,7 @@
             When you submit text on the Detect page, the exact same cleaning
             + TF-IDF steps run, the saved model scores it, and
             <code>predict_proba()</code> returns a probability for REAL vs
-            FAKE — the higher one becomes the confidence score you see.
+            FAKE â€” the higher one becomes the confidence score you see.
           </p>
         </div>
       </div>
@@ -118,7 +118,7 @@
     <div class="limit-grid">
       <div class="limit-card">
         <h4>It reads style, not facts</h4>
-        <p>TF-IDF captures word patterns and phrasing common in real vs. fabricated articles — it doesn't verify claims against real-world facts the way a human fact-checker does.</p>
+        <p>TF-IDF captures word patterns and phrasing common in real vs. fabricated articles â€” it doesn't verify claims against real-world facts the way a human fact-checker does.</p>
       </div>
       <div class="limit-card">
         <h4>It reflects its training data</h4>

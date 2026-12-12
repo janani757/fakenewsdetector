@@ -1,5 +1,5 @@
-{% extends "base.html" %}
-{% block title %}Analytics — VeriFact{% endblock %}
+﻿{% extends "base.html" %}
+{% block title %}Analytics â€” Fake News Detection{% endblock %}
 {% block content %}
 
 <section class="page-header">
@@ -42,7 +42,7 @@
         <span class="stat-card-label">F1-Score</span>
       </div>
     </div>
-    <p class="deployed-note">Deployed model: <strong>{{ metrics.deployed_model }}</strong> — trained on {{ metrics.train_size }} articles, tested on {{ metrics.test_size }} unseen articles.</p>
+    <p class="deployed-note">Deployed model: <strong>{{ metrics.deployed_model }}</strong> â€” trained on {{ metrics.train_size }} articles, tested on {{ metrics.test_size }} unseen articles.</p>
   </div>
 </section>
 
@@ -66,7 +66,7 @@
     <div class="chart-card">
       <h3>Dataset class balance</h3>
       <img src="{{ url_for('static', filename='img/class_balance.png') }}" alt="Dataset class balance" class="chart-img">
-      <p class="chart-caption">{{ metrics.real_count }} real vs {{ metrics.fake_count }} fake articles — {{ metrics.total_articles }} total.</p>
+      <p class="chart-caption">{{ metrics.real_count }} real vs {{ metrics.fake_count }} fake articles â€” {{ metrics.total_articles }} total.</p>
     </div>
     <div class="table-card">
       <h3>Dataset &amp; preprocessing stats</h3>
@@ -87,12 +87,12 @@
 <section class="section section-alt">
   <div class="section-inner two-col">
     <div class="chart-card">
-      <h3>Real articles — common words</h3>
+      <h3>Real articles â€” common words</h3>
       <img src="{{ url_for('static', filename='img/wordcloud_real.png') }}" alt="Word cloud of real articles" class="chart-img">
       <p class="chart-caption">Most frequent terms across real-labeled training articles.</p>
     </div>
     <div class="chart-card">
-      <h3>Fake articles — common words</h3>
+      <h3>Fake articles â€” common words</h3>
       <img src="{{ url_for('static', filename='img/wordcloud_fake.png') }}" alt="Word cloud of fake articles" class="chart-img">
       <p class="chart-caption">Most frequent terms across fake-labeled training articles.</p>
     </div>
@@ -107,7 +107,7 @@
       <h3>Confidence calibration</h3>
       <img src="{{ url_for('static', filename='img/calibration.png') }}" alt="Confidence calibration diagram" class="chart-img">
       <p class="chart-caption">
-        Checks whether the model's confidence scores are trustworthy — e.g.
+        Checks whether the model's confidence scores are trustworthy â€” e.g.
         when it says "80% confident this is FAKE", is it actually right
         about 80% of the time? A curve close to the dashed diagonal means
         the model's confidence is well-calibrated, not just accurate.
@@ -119,7 +119,7 @@
 
 <section class="section section-alt">
   <div class="section-inner">
-    <h3>All models — full comparison</h3>
+    <h3>All models â€” full comparison</h3>
     <table class="data-table full-width">
       <thead>
         <tr><th>Model</th><th>Accuracy</th><th>Precision</th><th>Recall</th><th>F1-Score</th><th>Train time</th></tr>
@@ -145,7 +145,7 @@
   <div class="section-inner two-col">
     <div class="table-card">
       <h3>Strongest FAKE-indicating words</h3>
-      <p class="chart-caption" style="margin-bottom:14px;">Words with the highest learned model weight toward FAKE, across the whole vocabulary — not just one article.</p>
+      <p class="chart-caption" style="margin-bottom:14px;">Words with the highest learned model weight toward FAKE, across the whole vocabulary â€” not just one article.</p>
       <table class="data-table">
         {% for word, weight in fake_words %}
         <tr><td class="c-fake">{{ word }}</td><td>{{ weight }}</td></tr>

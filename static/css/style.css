@@ -1,6 +1,6 @@
-/* =========================================================
-   VeriFact — design tokens
-   Theme: "verification lab" — deep navy surfaces, a signal
+﻿/* =========================================================
+   Fake News Detection â€” design tokens
+   Theme: "verification lab" â€” deep navy surfaces, a signal
    gauge as the recurring motif, green/red for real/fake.
    ========================================================= */
 :root {
@@ -264,7 +264,7 @@ textarea:focus { outline: none; border-color: var(--brand); }
 }
 .check-list { list-style: none; padding: 0; margin: 12px 0; }
 .check-list li { padding-left: 24px; position: relative; margin-bottom: 8px; color: var(--text-muted); font-size: 0.95rem; }
-.check-list li::before { content: "✓"; position: absolute; left: 0; color: var(--real); font-weight: 700; }
+.check-list li::before { content: "âœ“"; position: absolute; left: 0; color: var(--real); font-weight: 700; }
 .model-compare { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 16px 0; }
 .model-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 18px; }
 .model-card h4 { margin: 0 0 8px; font-size: 0.95rem; font-family: var(--font-display); }
@@ -314,7 +314,7 @@ textarea:focus { outline: none; border-color: var(--brand); }
 }
 
 /* =========================================================
-   VeriFact Pro — additions (auth, tabs, quiz, faq, light theme)
+   Fake News Detection â€” additions (auth, tabs, quiz, faq, light theme)
    ========================================================= */
 
 /* ---------- light theme override ---------- */

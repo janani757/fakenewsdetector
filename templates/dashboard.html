@@ -1,5 +1,5 @@
-{% extends "base.html" %}
-{% block title %}Dashboard — VeriFact Pro{% endblock %}
+﻿{% extends "base.html" %}
+{% block title %}Dashboard â€” Fake News Detection{% endblock %}
 {% block content %}
 
 <section class="page-header">
@@ -51,7 +51,7 @@
           <td>{{ e.created_at.strftime('%d %b, %H:%M') }}</td>
           <td>
             <form method="POST" action="{{ url_for('delete_history_entry', entry_id=e.id) }}" style="display:inline;" onsubmit="return confirm('Delete this entry?');">
-              <button type="submit" class="icon-btn" title="Delete" style="width:28px;height:28px;font-size:0.75rem;">✕</button>
+              <button type="submit" class="icon-btn" title="Delete" style="width:28px;height:28px;font-size:0.75rem;">âœ•</button>
             </form>
           </td>
         </tr>
@@ -60,7 +60,7 @@
     </table>
     {% else %}
     <div class="notice notice-warn">
-      No checks yet. <a href="{{ url_for('detect') }}">Analyze your first article →</a>
+      No checks yet. <a href="{{ url_for('detect') }}">Analyze your first article â†’</a>
     </div>
     {% endif %}
 

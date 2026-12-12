@@ -1,5 +1,5 @@
 """
-VeriFact Pro — Fake News Detection System (extended edition)
+Fake News Detection â€” Fake News Detection System (extended edition)
 """
 import csv
 import io
@@ -44,7 +44,7 @@ os.makedirs(LOG_DIR, exist_ok=True)
 
 app = Flask(__name__)
 app.config["SECRET_KEY"] = os.environ.get("SECRET_KEY", "dev-secret-change-in-production")
-app.config["SQLALCHEMY_DATABASE_URI"] = "sqlite:///" + os.path.join(BASE_DIR, "verifact.db")
+app.config["SQLALCHEMY_DATABASE_URI"] = "sqlite:///" + os.path.join(BASE_DIR, "Fake News Detection.db")
 app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
 
 # ------------------------------------------------------------------ logging --
@@ -234,7 +234,7 @@ def signup():
         db.session.add(user)
         db.session.commit()
         login_user(user)
-        flash("Account created — welcome to VeriFact Pro!", "success")
+        flash("Account created â€” welcome to Fake News Detection!", "success")
         return redirect(url_for("dashboard"))
 
     return render_template("signup.html", active="signup")
@@ -289,7 +289,7 @@ def admin():
 @app.after_request
 def add_cors_headers(response):
     """Allows the companion browser extension (a separate origin) to call
-    the prediction API. Scoped to /api/ only — page routes are untouched."""
+    the prediction API. Scoped to /api/ only â€” page routes are untouched."""
     if request.path.startswith("/api/"):
         response.headers["Access-Control-Allow-Origin"] = "*"
         response.headers["Access-Control-Allow-Methods"] = "GET, POST, OPTIONS"
@@ -405,13 +405,13 @@ def api_export_pdf():
                              topMargin=0.8 * inch, bottomMargin=0.8 * inch)
     styles = getSampleStyleSheet()
     story = [
-        Paragraph("VeriFact — Detection Report", styles["Title"]),
+        Paragraph("Fake News Detection â€” Detection Report", styles["Title"]),
         Spacer(1, 12),
         Paragraph(f"Generated: {datetime.utcnow().strftime('%Y-%m-%d %H:%M UTC')}", styles["Normal"]),
         Spacer(1, 18),
-        Paragraph(f"<b>Verdict:</b> {result.get('prediction', '—')}", styles["Heading2"]),
-        Paragraph(f"<b>Confidence:</b> {result.get('confidence', '—')}%", styles["Normal"]),
-        Paragraph(f"<b>Model used:</b> {result.get('model_used', '—')}", styles["Normal"]),
+        Paragraph(f"<b>Verdict:</b> {result.get('prediction', 'â€”')}", styles["Heading2"]),
+        Paragraph(f"<b>Confidence:</b> {result.get('confidence', 'â€”')}%", styles["Normal"]),
+        Paragraph(f"<b>Model used:</b> {result.get('model_used', 'â€”')}", styles["Normal"]),
         Spacer(1, 18),
         Paragraph("<b>Analyzed text:</b>", styles["Heading3"]),
         Paragraph(text[:3000].replace("\n", "<br/>"), styles["Normal"]),
@@ -419,13 +419,13 @@ def api_export_pdf():
     doc.build(story)
     buffer.seek(0)
     return send_file(buffer, mimetype="application/pdf", as_attachment=True,
-                      download_name="verifact-report.pdf")
+                      download_name="Fake News Detection-report.pdf")
 
 
 # ------------------------------------------------------------ new: system --
 @app.route("/api/health")
 def api_health():
-    """Simple health check — useful for uptime monitors and deployment
+    """Simple health check â€” useful for uptime monitors and deployment
     platforms (Render/Railway ping this to know the app is alive)."""
     return jsonify({
         "status": "ok",
@@ -436,7 +436,7 @@ def api_health():
 
 @app.route("/api/model-info")
 def api_model_info():
-    """Machine-readable summary of the deployed model — useful for anyone
+    """Machine-readable summary of the deployed model â€” useful for anyone
     integrating with the API, and doubles as lightweight API documentation."""
     return jsonify({
         "deployed_model": metrics.get("deployed_model"),
@@ -490,7 +490,7 @@ def export_history():
 
     return Response(
         output.getvalue(), mimetype="text/csv",
-        headers={"Content-Disposition": "attachment; filename=verifact-history.csv"}
+        headers={"Content-Disposition": "attachment; filename=Fake News Detection-history.csv"}
     )
 
 
@@ -503,6 +503,18 @@ def delete_history_entry(entry_id):
         db.session.commit()
         flash("Entry deleted.", "success")
     return redirect(url_for("dashboard"))
+
+
+from news_modules import register_news_modules
+
+register_news_modules(
+    app,
+    db,
+    login_required,
+    current_user,
+    run_prediction,
+    get_related_factchecks
+)
 
 
 if __name__ == "__main__":

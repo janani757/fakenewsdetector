@@ -1,0 +1,208 @@
+﻿{% extends "base.html" %}
+{% block title %}AI News Intelligence{% endblock %}
+{% block content %}
+<style>
+.nt{max-width:1150px;margin:30px auto;padding:20px}
+.nt-hero{padding:25px;border-radius:16px;background:linear-gradient(120deg,#172554,#312e81);margin-bottom:20px}
+.nt-panel{padding:22px;border:1px solid #64748b;border-radius:14px;margin:15px 0}
+.nt-tabs,.nt-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.nt button{background:#4f46e5;color:white;border:0;border-radius:8px;padding:11px 16px;cursor:pointer}
+.nt button:disabled{opacity:.5;cursor:wait}
+.nt button.active{background:#0f766e}
+.nt-input{display:block;width:100%;box-sizing:border-box;padding:12px;margin:8px 0 15px;border:1px solid #64748b;border-radius:8px;background:#111827;color:white}
+.nt-card{padding:15px;border:1px solid #64748b;border-radius:12px;margin:12px 0}
+.nt-tag{display:inline-block;padding:5px 9px;margin:3px;border-radius:20px;background:#334155;font-size:12px}
+.nt-muted{color:#94a3b8;font-size:13px}
+.nt-hidden{display:none}
+.nt-danger{color:#fca5a5}
+.nt-fact{border-left:3px solid #64748b;padding:8px 12px;margin:8px 0}
+.nt a{color:#93c5fd}
+</style>
+
+<div class="nt">
+  <div class="nt-hero">
+    <h1>AI News Intelligence</h1>
+    <p>Clean your personal news feed and understand the possible impact of news reports.</p>
+  </div>
+
+  <div class="nt-tabs">
+    <button id="feedTab" class="active" onclick="showNT('feed')">Personal News Feed Cleaner</button>
+    <button id="impactTab" onclick="showNT('impact')">News Impact Analyzer</button>
+  </div>
+
+  <section id="feedPanel" class="nt-panel">
+    <h2>Personal News Feed Cleaner</h2>
+    <p class="nt-muted">Add a news URL or paste article text. Similar coverage is grouped. Different model labels are flagged for manual review.</p>
+
+    <label>Headline</label>
+    <input id="newsTitle" class="nt-input" maxlength="500" placeholder="News headline">
+
+    <label>Article URL (optional)</label>
+    <input id="newsUrl" class="nt-input" type="url" placeholder="https://example.com/news">
+
+    <label>Article text (optional when URL is provided)</label>
+    <textarea id="newsText" class="nt-input" rows="5" maxlength="20000" placeholder="Paste article text..."></textarea>
+
+    <div class="nt-row">
+      <button id="addNewsButton" onclick="addNews()">Add to my feed</button>
+      <span id="feedStatus" class="nt-muted" aria-live="polite"></span>
+    </div>
+
+    <hr>
+    <div class="nt-row">
+      <h3>Your cleaned news feed</h3>
+      <button onclick="loadFeed()">Refresh</button>
+    </div>
+    <div id="feedResults"></div>
+  </section>
+
+  <section id="impactPanel" class="nt-panel nt-hidden">
+    <h2>News Impact Analyzer</h2>
+    <p class="nt-muted">Estimate the topic, affected groups, positive or negative signals and practical guidance.</p>
+
+    <label>Headline</label>
+    <input id="impactTitle" class="nt-input" maxlength="500" placeholder="News headline">
+
+    <label>News article / description</label>
+    <textarea id="impactText" class="nt-input" rows="7" maxlength="20000" placeholder="Paste news content..."></textarea>
+
+    <div class="nt-row">
+      <button id="impactButton" onclick="analyzeImpact()">Analyze impact</button>
+      <span id="impactStatus" class="nt-muted" aria-live="polite"></span>
+    </div>
+    <div id="impactResults"></div>
+  </section>
+</div>
+
+<script>
+const feedResults=document.getElementById("feedResults");
+const feedStatus=document.getElementById("feedStatus");
+const impactResults=document.getElementById("impactResults");
+const impactStatus=document.getElementById("impactStatus");
+
+function esc(v){
+ return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+function validLink(value){
+ try{const u=new URL(value);return ["http:","https:"].includes(u.protocol)?u.href:"";}
+ catch(e){return "";}
+}
+function showNT(name){
+ document.getElementById("feedPanel").classList.toggle("nt-hidden",name!=="feed");
+ document.getElementById("impactPanel").classList.toggle("nt-hidden",name!=="impact");
+ document.getElementById("feedTab").classList.toggle("active",name==="feed");
+ document.getElementById("impactTab").classList.toggle("active",name==="impact");
+ if(name==="feed")loadFeed();
+}
+async function api(url,options={}){
+ const response=await fetch(url,{
+  credentials:"same-origin",
+  headers:{"Content-Type":"application/json",...(options.headers||{})},
+  ...options
+ });
+ const data=await response.json().catch(()=>({}));
+ if(!response.ok)throw new Error(data.error||data.message||"Request failed: "+response.status);
+ return data;
+}
+function factcheckHTML(items){
+ if(!Array.isArray(items)||!items.length)return "";
+ return `<div class="nt-fact"><strong>Related fact-check references</strong>${
+  items.map(x=>{
+   const link=validLink(x.url);
+   return `<p>${esc(x.publisher)} — ${esc(x.rating)}<br>${esc(x.text)}
+   ${link?`<a href="${esc(link)}" target="_blank" rel="noopener noreferrer">Read fact-check</a>`:""}</p>`;
+  }).join("")
+ }</div>`;
+}
+async function addNews(){
+ const button=document.getElementById("addNewsButton");
+ const title=document.getElementById("newsTitle").value.trim();
+ const url=document.getElementById("newsUrl").value.trim();
+ const text=document.getElementById("newsText").value.trim();
+
+ if(!title&&!url&&!text){feedStatus.textContent="Enter a headline, URL or article text.";return;}
+ button.disabled=true;
+ feedStatus.textContent="Adding article...";
+ try{
+  await api("/api/news-feed/add",{method:"POST",body:JSON.stringify({title,url,text})});
+  feedStatus.textContent="Article added.";
+  document.getElementById("newsTitle").value="";
+  document.getElementById("newsUrl").value="";
+  document.getElementById("newsText").value="";
+  await loadFeed();
+ }catch(e){feedStatus.textContent=e.message;}
+ finally{button.disabled=false;}
+}
+async function loadFeed(){
+ feedResults.textContent="Loading feed...";
+ try{
+  const data=await api("/api/news-feed");
+  const groups=Array.isArray(data.groups)?data.groups:[];
+  if(!groups.length){
+   feedResults.innerHTML="<p class='nt-muted'>Your feed is empty. Add an article to begin.</p>";
+   return;
+  }
+  feedResults.innerHTML=groups.map((group,index)=>{
+   const items=Array.isArray(group.items)?group.items:[];
+   const warning=group.possible_conflict
+    ?"<span class='nt-tag nt-danger'>Different model labels — verify manually</span>":"";
+   const cards=items.map(item=>{
+    const link=validLink(item.url);
+    return `<article class="nt-card">
+     <h4>${esc(item.title)}</h4>
+     <span class="nt-tag">${esc(item.prediction||"UNKNOWN")} · ${esc(item.confidence)}%</span>
+     <span class="nt-muted">${esc(item.domain)}</span>
+     ${link?`<p><a href="${esc(link)}" target="_blank" rel="noopener noreferrer">Open source article</a></p>`:""}
+     ${factcheckHTML(item.factchecks)}
+     <button onclick="deleteNews(${Number(item.id)})">Remove</button>
+    </article>`;
+   }).join("");
+   return `<section><h3>Story group ${index+1}: ${esc(group.title)}</h3>
+    <span class="nt-tag">${items.length} related report(s)</span>${warning}${cards}</section>`;
+  }).join("");
+ }catch(e){feedResults.textContent=e.message;}
+}
+async function deleteNews(id){
+ if(!Number.isInteger(id)||id<1||!confirm("Remove this article from your feed?"))return;
+ try{await api("/api/news-feed/"+id,{method:"DELETE"});await loadFeed();}
+ catch(e){feedStatus.textContent=e.message;}
+}
+function impactHTML(data){
+ const scores=Object.entries(data.category_scores||{}).sort((a,b)=>b[1]-a[1]);
+ const tags=scores.map(x=>`<span class="nt-tag">${esc(x[0])}: ${esc(x[1])}</span>`).join("");
+ const groups=(data.affected_groups||[]).map(x=>`<li>${esc(x)}</li>`).join("");
+ const secondary=(data.secondary_categories||[]).map(esc).join(", ");
+ return `<article class="nt-card">
+  <h3>Primary category: ${esc(data.category)}</h3>
+  <p>${tags}</p>
+  ${secondary?`<p>Other possible categories: ${secondary}</p>`:""}
+  <h3>Potential impact: ${esc(data.potential_impact)}</h3>
+  <p>Positive signals: ${esc(data.signals?.positive??0)} · Negative signals: ${esc(data.signals?.negative??0)}</p>
+  <h4>Potentially affected groups</h4><ul>${groups}</ul>
+  <h4>Practical guidance</h4><p>${esc(data.guidance)}</p>
+  <h4>Existing model classification</h4>
+  <p>${esc(data.model_prediction)} (${esc(data.model_confidence)}%)</p>
+  ${factcheckHTML(data.factchecks)}
+  <p class="nt-muted">${esc(data.note)}</p>
+ </article>`;
+}
+async function analyzeImpact(){
+ const button=document.getElementById("impactButton");
+ const title=document.getElementById("impactTitle").value.trim();
+ const text=document.getElementById("impactText").value.trim();
+ if(text.length<20){impactStatus.textContent="Enter at least 20 characters of news text.";return;}
+ button.disabled=true;
+ impactStatus.textContent="Analyzing...";
+ impactResults.innerHTML="";
+ try{
+  const data=await api("/api/impact/analyze",{
+   method:"POST",body:JSON.stringify({title,text})
+  });
+  impactStatus.textContent="Analysis complete.";
+  impactResults.innerHTML=impactHTML(data);
+ }catch(e){impactStatus.textContent=e.message;}
+ finally{button.disabled=false;}
+}
+loadFeed();
+</script>
+{% endblock %}

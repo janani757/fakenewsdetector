@@ -1,5 +1,5 @@
-{% extends "base.html" %}
-{% block title %}Detect — VeriFact Pro{% endblock %}
+﻿{% extends "base.html" %}
+{% block title %}Detect â€” Fake News Detection{% endblock %}
 {% block content %}
 
 <section class="page-header">
@@ -33,7 +33,7 @@
           <label for="newsText" class="field-label">News article text</label>
           <div class="textarea-wrap">
             <textarea id="newsText" rows="12" placeholder="Paste a headline and/or article body here..."></textarea>
-            <button id="voiceBtn" class="voice-btn" title="Dictate with your microphone" type="button">🎙</button>
+            <button id="voiceBtn" class="voice-btn" title="Dictate with your microphone" type="button">ðŸŽ™</button>
           </div>
           <div class="input-footer">
             <span id="charCount" class="char-count">0 characters</span>
@@ -48,7 +48,7 @@
 
         <div class="detect-result-panel" id="resultPanel">
           <div class="result-placeholder" id="resultPlaceholder">
-            <div class="placeholder-gauge">◎</div>
+            <div class="placeholder-gauge">â—Ž</div>
             <p>Your result will appear here once you analyze an article.</p>
           </div>
 
@@ -72,9 +72,9 @@
             </div>
 
             <div class="result-meta">
-              <div><span>Model used</span><strong id="modelUsed">—</strong></div>
-              <div><span>Word count</span><strong id="wordCount">—</strong></div>
-              <div><span>Characters</span><strong id="charCountResult">—</strong></div>
+              <div><span>Model used</span><strong id="modelUsed">â€”</strong></div>
+              <div><span>Word count</span><strong id="wordCount">â€”</strong></div>
+              <div><span>Characters</span><strong id="charCountResult">â€”</strong></div>
             </div>
 
             <div class="indicator-words" id="indicatorWords"></div>
@@ -84,7 +84,7 @@
             <div class="result-note" id="resultNote"></div>
 
             <button id="exportPdfBtn" class="btn btn-ghost btn-block" style="margin-top:16px;">Download PDF report</button>
-            <button id="copyResultBtn" class="copy-btn" type="button">📋 Copy result as text</button>
+            <button id="copyResultBtn" class="copy-btn" type="button">ðŸ“‹ Copy result as text</button>
           </div>
 
           <div class="result-error" id="resultError" style="display:none;"></div>
@@ -104,7 +104,7 @@
           </div>
         </div>
         <div class="detect-result-panel" id="urlResultPanel">
-          <div class="result-placeholder"><div class="placeholder-gauge">🔗</div><p>Paste a news article URL to fetch and analyze it.</p></div>
+          <div class="result-placeholder"><div class="placeholder-gauge">ðŸ”—</div><p>Paste a news article URL to fetch and analyze it.</p></div>
         </div>
       </div>
     </div>

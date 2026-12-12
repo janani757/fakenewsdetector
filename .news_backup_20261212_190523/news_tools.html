@@ -1,0 +1,184 @@
+﻿{% extends "base.html" %}
+{% block title %}AI News Tools | Fake News Detection{% endblock %}
+
+{% block content %}
+<style>
+.news-wrap{max-width:1150px;margin:30px auto;padding:20px;color:var(--text-color,#eee)}
+.news-hero{padding:28px;border-radius:18px;background:linear-gradient(120deg,#172554,#312e81);margin-bottom:22px}
+.news-hero h1{font-size:30px;margin:0 0 8px}
+.news-tabs{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}
+.news-tabs button,.news-btn{border:0;border-radius:9px;padding:11px 17px;background:#4f46e5;color:white;cursor:pointer}
+.news-tabs button.active{background:#0f766e}
+.news-panel{background:var(--card-bg,#202938);border:1px solid #475569;border-radius:15px;padding:22px;margin-bottom:20px}
+.news-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.news-input{width:100%;padding:12px;border-radius:8px;border:1px solid #64748b;background:var(--input-bg,#111827);color:inherit;margin:8px 0 14px;box-sizing:border-box}
+.news-card{border:1px solid #475569;border-radius:12px;padding:16px;margin:12px 0;background:rgba(100,116,139,.08)}
+.news-muted{color:#94a3b8;font-size:13px}
+.news-result{white-space:pre-wrap;line-height:1.6}
+.news-hidden{display:none}
+.news-tag{display:inline-block;padding:5px 9px;border-radius:20px;background:#334155;font-size:12px;margin:3px}
+.news-danger{color:#fca5a5}.news-good{color:#86efac}
+</style>
+
+<div class="news-wrap">
+  <section class="news-hero">
+    <h1>AI News Intelligence</h1>
+    <p>Clean your news feed, compare related reports and understand their possible impact.</p>
+  </section>
+
+  <div class="news-tabs">
+    <button id="feedTab" class="active" onclick="showPanel('feed')">Personal News Feed Cleaner</button>
+    <button id="impactTab" onclick="showPanel('impact')">News Impact Analyzer</button>
+  </div>
+
+  <section id="feedPanel" class="news-panel">
+    <h2>AI Personal News Feed Cleaner</h2>
+    <p class="news-muted">Add news articles to identify duplicates and group similar reports.</p>
+    <div class="news-grid">
+      <div>
+        <label>News headline</label>
+        <input id="newsTitle" class="news-input" placeholder="Enter headline">
+      </div>
+      <div>
+        <label>News URL (optional)</label>
+        <input id="newsUrl" class="news-input" placeholder="https://example.com/news">
+      </div>
+    </div>
+    <label>Article text (optional if URL is provided)</label>
+    <textarea id="newsText" class="news-input" rows="5" placeholder="Paste article content here..."></textarea>
+    <button class="news-btn" onclick="addNews()">Add to my feed</button>
+    <p id="feedStatus" class="news-muted"></p>
+    <hr>
+    <h3>Your cleaned news feed</h3>
+    <button class="news-btn" onclick="loadFeed()">Refresh feed</button>
+    <div id="feedResults" aria-live="polite"></div>
+  </section>
+
+  <section id="impactPanel" class="news-panel news-hidden">
+    <h2>AI News Impact Analyzer</h2>
+    <p class="news-muted">Explore the topic, potential impact and groups that may be affected.</p>
+    <label>News headline</label>
+    <input id="impactTitle" class="news-input" placeholder="Enter news headline">
+    <label>News article / description</label>
+    <textarea id="impactText" class="news-input" rows="7" placeholder="Paste news content here..."></textarea>
+    <button class="news-btn" onclick="analyzeImpact()">Analyze news impact</button>
+    <div id="impactStatus" class="news-muted"></div>
+    <div id="impactResults" class="news-result"></div>
+  </section>
+</div>
+
+<script>
+const feedResults = document.getElementById("feedResults");
+const feedStatus = document.getElementById("feedStatus");
+const impactResults = document.getElementById("impactResults");
+
+function showPanel(name) {
+  document.getElementById("feedPanel").classList.toggle("news-hidden", name !== "feed");
+  document.getElementById("impactPanel").classList.toggle("news-hidden", name !== "impact");
+  document.getElementById("feedTab").classList.toggle("active", name === "feed");
+  document.getElementById("impactTab").classList.toggle("active", name === "impact");
+  if (name === "feed") loadFeed();
+}
+
+async function api(url, options = {}) {
+  const response = await fetch(url, {
+    credentials: "same-origin",
+    headers: {"Content-Type": "application/json", ...(options.headers || {})},
+    ...options
+  });
+  const data = await response.json().catch(() => ({}));
+  if (!response.ok) throw new Error(data.error || data.message || `Request failed (${response.status})`);
+  return data;
+}
+
+function safe(value) {
+  const el = document.createElement("span");
+  el.textContent = value == null ? "" : String(value);
+  return el.innerHTML;
+}
+
+async function addNews() {
+  const title = document.getElementById("newsTitle").value.trim();
+  const url = document.getElementById("newsUrl").value.trim();
+  const text = document.getElementById("newsText").value.trim();
+
+  if (!title && !url && !text) {
+    feedStatus.textContent = "Enter a headline, URL or article text.";
+    return;
+  }
+
+  feedStatus.textContent = "Adding news...";
+  try {
+    await api("/api/news-feed/add", {
+      method: "POST",
+      body: JSON.stringify({title, url, text, article_text: text})
+    });
+    feedStatus.textContent = "News added successfully.";
+    document.getElementById("newsTitle").value = "";
+    document.getElementById("newsUrl").value = "";
+    document.getElementById("newsText").value = "";
+    await loadFeed();
+  } catch (error) {
+    feedStatus.textContent = error.message;
+  }
+}
+
+async function loadFeed() {
+  feedResults.textContent = "Loading your feed...";
+  try {
+    const data = await api("/api/news-feed");
+    const items = data.items || data.news || data.articles || data.feed || [];
+    if (!Array.isArray(items) || items.length === 0) {
+      feedResults.innerHTML = "<p class='news-muted'>Your feed is empty. Add a news article to get started.</p>";
+      return;
+    }
+
+    feedResults.innerHTML = items.map(item => {
+      const title = safe(item.title || "Untitled news");
+      const prediction = safe(item.prediction || "Not analyzed");
+      const confidence = item.confidence == null ? "" : ` · ${safe(item.confidence)}%`;
+      const url = item.url ? `<p><a href="${safe(item.url)}" target="_blank" rel="noopener noreferrer">Open source article</a></p>` : "";
+      const id = Number(item.id);
+      const remove = Number.isInteger(id) ? `<button class="news-btn" onclick="deleteNews(${id})">Remove</button>` : "";
+      return `<article class="news-card"><h3>${title}</h3><span class="news-tag">${prediction}${confidence}</span>${url}${remove}</article>`;
+    }).join("");
+  } catch (error) {
+    feedResults.textContent = error.message;
+  }
+}
+
+async function deleteNews(id) {
+  if (!confirm("Remove this article from your feed?")) return;
+  try {
+    await api(`/api/news-feed/${id}`, {method: "DELETE"});
+    await loadFeed();
+  } catch (error) {
+    feedStatus.textContent = error.message;
+  }
+}
+
+async function analyzeImpact() {
+  const title = document.getElementById("impactTitle").value.trim();
+  const text = document.getElementById("impactText").value.trim();
+  if (!title && !text) {
+    document.getElementById("impactStatus").textContent = "Enter a headline or article text.";
+    return;
+  }
+
+  document.getElementById("impactStatus").textContent = "Analyzing...";
+  impactResults.textContent = "";
+  try {
+    const data = await api("/api/impact/analyze", {
+      method: "POST",
+      body: JSON.stringify({title, text, article_text: text})
+    });
+    document.getElementById("impactStatus").textContent = "Analysis complete.";
+    impactResults.textContent = JSON.stringify(data, null, 2);
+  } catch (error) {
+    document.getElementById("impactStatus").textContent = error.message;
+  }
+}
+
+loadFeed();
+</script>
+{% endblock %}

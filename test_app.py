@@ -1,11 +1,11 @@
-"""
-Basic test suite for VeriFact Pro.
+﻿"""
+Basic test suite for Fake News Detection.
 
 Run with:
     pytest test_app.py -v
 
 Note: these tests assume a model has already been trained (model/model.pkl
-exists) — run `python model/train_model.py` first if predict-related tests
+exists) â€” run `python model/train_model.py` first if predict-related tests
 are skipped/failing.
 """
 import os
@@ -89,7 +89,7 @@ class TestAuth:
 
 @pytest.mark.skipif(
     not os.path.exists(os.path.join(os.path.dirname(__file__), "model", "model.pkl")),
-    reason="Model not trained yet — run model/train_model.py first"
+    reason="Model not trained yet â€” run model/train_model.py first"
 )
 class TestPrediction:
     def test_predict_rejects_short_text(self, client):

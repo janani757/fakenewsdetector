@@ -1,7 +1,7 @@
-// ---------------------------------------------------------------- setup --
+﻿// ---------------------------------------------------------------- setup --
 const SAMPLES = {
   real: "Officials confirmed on Tuesday that the new infrastructure funding bill will move forward after a review by the Congressional Budget Office, according to a statement released this week. The measure passed committee with a vote of 24 to 11, and is expected to take effect over the next 12 months. Analysts at several independent research firms said the impact would likely be gradual, citing prior similar measures.",
-  fake: "BREAKING: Secret documents EXPOSE the real agenda behind the vaccine rollout. A whistleblower who wishes to remain anonymous says this changes EVERYTHING. Wake up, people — they have been LYING to us for years and this PROVES it beyond any doubt! Share this before it gets DELETED!"
+  fake: "BREAKING: Secret documents EXPOSE the real agenda behind the vaccine rollout. A whistleblower who wishes to remain anonymous says this changes EVERYTHING. Wake up, people â€” they have been LYING to us for years and this PROVES it beyond any doubt! Share this before it gets DELETED!"
 };
 
 let lastResult = null;
@@ -114,7 +114,7 @@ function renderResult(data) {
           <div class="factcheck-item">
             <span class="factcheck-rating">${fc.rating}</span>
             <p class="factcheck-text">"${fc.text}"</p>
-            <a href="${fc.url}" target="_blank" rel="noopener" class="factcheck-source">${fc.publisher} →</a>
+            <a href="${fc.url}" target="_blank" rel="noopener" class="factcheck-source">${fc.publisher} â†’</a>
           </div>`;
       });
       factcheckBox.innerHTML = fcHtml;
@@ -125,8 +125,8 @@ function renderResult(data) {
   }
 
   document.getElementById("resultNote").textContent = isReal
-    ? "This reads consistent with the sourced, measured style typical of real reporting in the training data — but always verify important claims independently."
-    : "This reads consistent with the sensational, unsourced style typical of fabricated articles in the training data — treat with caution and verify before sharing.";
+    ? "This reads consistent with the sourced, measured style typical of real reporting in the training data â€” but always verify important claims independently."
+    : "This reads consistent with the sensational, unsourced style typical of fabricated articles in the training data â€” treat with caution and verify before sharing.";
 }
 
 // ---------------------------------------------------------- copy result --
@@ -134,12 +134,12 @@ const copyResultBtn = document.getElementById("copyResultBtn");
 if (copyResultBtn) {
   copyResultBtn.addEventListener("click", () => {
     if (!lastResult) return;
-    const summary = `VeriFact result: ${lastResult.prediction} (${lastResult.confidence}% confidence) — analyzed via ${lastResult.model_used}.`;
+    const summary = `Fake News Detection result: ${lastResult.prediction} (${lastResult.confidence}% confidence) â€” analyzed via ${lastResult.model_used}.`;
     navigator.clipboard.writeText(summary).then(() => {
-      copyResultBtn.textContent = "✓ Copied!";
+      copyResultBtn.textContent = "âœ“ Copied!";
       copyResultBtn.classList.add("copied");
       setTimeout(() => {
-        copyResultBtn.textContent = "📋 Copy result as text";
+        copyResultBtn.textContent = "ðŸ“‹ Copy result as text";
         copyResultBtn.classList.remove("copied");
       }, 1800);
     });
@@ -163,7 +163,7 @@ if (exportPdfBtn) {
       const url = window.URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = "verifact-report.pdf";
+      a.download = "Fake News Detection-report.pdf";
       document.body.appendChild(a);
       a.click();
       a.remove();

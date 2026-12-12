@@ -1,5 +1,5 @@
-{% extends "base.html" %}
-{% block title %}Admin — VeriFact Pro{% endblock %}
+﻿{% extends "base.html" %}
+{% block title %}Admin â€” Fake News Detection{% endblock %}
 {% block content %}
 
 <section class="page-header">
@@ -21,7 +21,7 @@
         <span class="stat-card-label">Total checks logged</span>
       </div>
       <div class="stat-card">
-        <span class="stat-card-num">{{ metrics.deployed_metrics.accuracy if metrics else '—' }}%</span>
+        <span class="stat-card-num">{{ metrics.deployed_metrics.accuracy if metrics else 'â€”' }}%</span>
         <span class="stat-card-label">Current model accuracy</span>
       </div>
     </div>
@@ -29,7 +29,7 @@
     <div class="notice notice-warn" style="margin-top:32px;">
       <strong>Retraining:</strong> To retrain on updated data, run
       <code>python model/train_model.py</code> from the project root, then
-      restart the app. (Kept as a manual terminal step deliberately —
+      restart the app. (Kept as a manual terminal step deliberately â€”
       training in-request would block the web server.)
     </div>
 
@@ -42,7 +42,7 @@
           <td>{{ u.username }}</td>
           <td>{{ u.email }}</td>
           <td>{{ u.created_at.strftime('%d %b %Y') }}</td>
-          <td>{{ '✓' if u.is_admin else '—' }}</td>
+          <td>{{ 'âœ“' if u.is_admin else 'â€”' }}</td>
         </tr>
         {% endfor %}
       </tbody>

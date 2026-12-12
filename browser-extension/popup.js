@@ -1,4 +1,4 @@
-const textarea = document.getElementById("text");
+﻿const textarea = document.getElementById("text");
 const btn = document.getElementById("checkBtn");
 const result = document.getElementById("result");
 
@@ -39,7 +39,7 @@ btn.addEventListener("click", async () => {
     `;
   } catch (err) {
     result.style.display = "block";
-    result.innerHTML = `<div class="err">${err.message || "Couldn't reach VeriFact. Is the Flask app running on port 5000?"}</div>`;
+    result.innerHTML = `<div class="err">${err.message || "Couldn't reach Fake News Detection. Is the Flask app running on port 5000?"}</div>`;
   } finally {
     btn.disabled = false;
     btn.textContent = "Analyze";
