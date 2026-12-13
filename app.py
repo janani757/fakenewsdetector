@@ -168,11 +168,13 @@ def save_history(text, result, source="text"):
 
 # ------------------------------------------------------------- page routes --
 @app.route("/")
+@login_required
 def home():
     return render_template("index.html", active="home", metrics=metrics)
 
 
 @app.route("/detect")
+@login_required
 def detect():
     model_ready = model is not None and vectorizer is not None
     return render_template("detect.html", active="detect", model_ready=model_ready,
@@ -180,11 +182,13 @@ def detect():
 
 
 @app.route("/about")
+@login_required
 def about():
     return render_template("about.html", active="about", metrics=metrics)
 
 
 @app.route("/analytics")
+@login_required
 def analytics():
     model_ready = model is not None and vectorizer is not None
     has_wordclouds = os.path.exists(os.path.join(BASE_DIR, "static", "img", "wordcloud_real.png"))
@@ -198,17 +202,20 @@ def analytics():
 
 
 @app.route("/compare")
+@login_required
 def compare_page():
     model_ready = model is not None and vectorizer is not None
     return render_template("compare.html", active="compare", model_ready=model_ready)
 
 
 @app.route("/quiz")
+@login_required
 def quiz():
     return render_template("quiz.html", active="quiz")
 
 
 @app.route("/faq")
+@login_required
 def faq():
     return render_template("faq.html", active="faq")
 
@@ -259,7 +266,7 @@ def login():
 @login_required
 def logout():
     logout_user()
-    return redirect(url_for("home"))
+    return redirect(url_for("login"))
 
 
 @app.route("/dashboard")

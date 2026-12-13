@@ -24,9 +24,53 @@
   {% endif %}
 {% endwith %}
 
-<main>
+{% if current_user.is_authenticated %}
+<div class="app-shell">
+<aside class="app-sidebar">
+    <a class="sidebar-brand" href="{{ url_for('dashboard') }}">
+      <span class="sidebar-brand-mark">FD</span>
+      <span>Fake News Detection</span>
+    </a>
+
+    <div class="sidebar-label">MAIN MENU</div>
+    <a class="sidebar-link" href="{{ url_for('dashboard') }}">Dashboard</a>
+    <a class="sidebar-link" href="{{ url_for('home') }}">Home</a>
+    <a class="sidebar-link" href="{{ url_for('detect') }}">Detect News</a>
+    <a class="sidebar-link" href="{{ url_for('analytics') }}">Analytics</a>
+    <a class="sidebar-link" href="{{ url_for('compare_page') }}">Compare</a>
+    <a class="sidebar-link" href="{{ url_for('quiz') }}">Quiz</a>
+    <a class="sidebar-link" href="{{ url_for('about') }}">About</a>
+    <a class="sidebar-link" href="{{ url_for('faq') }}">FAQ</a>
+
+    <div class="sidebar-label">INTELLIGENCE TOOLS</div>
+    <a class="sidebar-link sidebar-tool" href="/news-feed">
+      Personal News Feed Cleaner
+    </a>
+    <a class="sidebar-link sidebar-tool" href="/impact-analyzer">
+      News Impact Analyzer
+    </a>
+
+    {% if current_user.is_admin %}
+    <div class="sidebar-label">ADMINISTRATION</div>
+    <a class="sidebar-link" href="{{ url_for('admin') }}">Admin Panel</a>
+    {% endif %}
+
+    <div class="sidebar-bottom">
+      <div class="sidebar-user">
+        Logged in as <strong>{{ current_user.username }}</strong>
+      </div>
+      <a class="sidebar-logout" href="{{ url_for('logout') }}">Log out</a>
+    </div>
+  </aside>
+{% endif %}
+
+<main class="{% if current_user.is_authenticated %}app-main{% endif %}">
 {% block content %}{% endblock %}
 </main>
+
+{% if current_user.is_authenticated %}
+</div>
+{% endif %}
 
 <script src="{{ url_for('static', filename='js/theme.js') }}"></script>
 </body>
