@@ -1,219 +1,118 @@
-# Fake News Detection System
+# 📰 Fake News Detection System
 
-An AI/ML-powered Fake News Detection System built using Python, Flask, Natural Language Processing (NLP), and Machine Learning.
+An AI-powered Fake News Detection web application built using Python, Flask, and Natural Language Processing (NLP). The system analyzes news content and predicts whether it is likely to be REAL or FAKE.
 
-The application analyzes news articles and text to identify patterns associated with REAL and FAKE news. It also includes tools for organizing news reports and analyzing their potential impact.
+## 🌐 Live Deployment
 
-## Project Overview
+- **Live Application (Render):** https://fakenewsdetector-fals.onrender.com
+- **GitHub Repository:** https://github.com/janani757/fakenewsdetector
 
-This project combines an NLP-based classification model with a Flask web application.
+## ✨ Features
 
-The system uses TF-IDF vectorization and machine learning algorithms to analyze news content and generate prediction results with confidence scores.
+- **News Text Detection** – Analyze news articles and headlines.
+- **URL-Based Detection** – Analyze news using an article URL.
+- **Batch News Analysis** – Upload CSV files and analyze multiple news articles (up to 200 rows).
+- **Machine Learning Prediction** – Classify news as REAL or FAKE.
+- **NLP Processing** – Process and prepare news text for prediction.
+- **Responsive User Interface** – Access the application through a web browser.
 
-**Important:** Model predictions are indicators based on learned patterns, not proof that a news claim is true or false.
-
-## Features
-
-### 1. Fake News Detection
-- Text-based fake news detection.
-- URL-based article analysis.
-- Batch news analysis.
-- REAL / FAKE prediction with confidence score.
-- Explainability using influential words.
-- PDF report generation.
-- Voice input support.
-
-### 2. Personal News Feed Cleaner
-- Add news articles using URLs, headlines, or text.
-- Identify duplicate and similar news reports.
-- Group related articles into story groups.
-- Compare prediction labels across related reports.
-- Remove articles from the feed.
-- Refresh the news feed.
-
-### 3. News Impact Analyzer
-- Analyze news under Health, Education, Finance, and Public Safety categories.
-- Identify potentially affected groups.
-- Display positive and negative impact signals.
-- Provide practical guidance based on the analysis.
-- Include the existing model prediction as one analysis signal.
-
-### 4. User Management
-- User registration and login.
-- Secure password hashing.
-- Personal detection history.
-- User dashboard.
-- Admin functionality.
-
-### 5. Analytics and Explainability
-- Model performance metrics.
-- Confusion matrix visualization.
-- Model comparison.
-- Dataset analysis.
-- Word clouds.
-- Explainability features.
-
-### 6. Additional Features
-- Interactive media literacy quiz.
-- Dark and light themes.
-- REST API endpoints.
-- PDF and CSV exports.
-- API rate limiting.
-- Application logging.
-- Health-check endpoint.
-
-## Tech Stack
+## 🛠️ Technologies Used
 
 | Category | Technologies |
 |---|---|
-| Programming | Python |
-| Backend | Flask |
+| Programming Language | Python |
+| Backend Framework | Flask |
 | Machine Learning | Scikit-learn |
-| NLP | TF-IDF, NLTK |
-| Database | SQLite, SQLAlchemy |
+| NLP | Natural Language Processing |
 | Frontend | HTML, CSS, JavaScript |
-| Visualization | Matplotlib, Seaborn |
-| PDF Reports | ReportLab |
-| Deployment | Render, Gunicorn |
+| Templates | Jinja2 |
+| Data Processing | Pandas, NumPy |
+| Deployment | Render |
+| Version Control | Git, GitHub |
 
-## Architecture
-
-```text
-                User
-                  |
-                  v
-           Flask Web Application
-                  |
-          ---------------------
-          |         |         |
-          v         v         v
-       Fake News  News Feed  Impact
-       Detection  Cleaner    Analyzer
-          |         |         |
-          v         v         v
-       NLP/ML    Similarity  Category &
-       Model     Grouping    Impact Signals
-          |
-          v
-       Prediction
-          |
-          v
-     Results Dashboard
-```
-
-## Project Structure
+## 🏗️ System Architecture
 
 ```text
-fake-news-detection/
-│
-├── app.py
-├── news_modules.py
-├── requirements.txt
-├── Procfile
-├── runtime.txt
-├── .gitignore
-│
-├── model/
-│   ├── preprocess.py
-│   ├── explain.py
-│   ├── train_model.py
-│   └── model artifacts
-│
-├── templates/
-│   ├── base.html
-│   └── news_tools.html
-│
-├── static/
-│   ├── css/
-│   ├── js/
-│   └── img/
-│
-├── data/
-├── tests/
-└── README.md
+       User
+         |
+         v
+   Web Interface
+         |
+         v
+     Flask App
+         |
+         v
+   Text Preprocessing
+         |
+         v
+   NLP Feature Extraction
+         |
+         v
+ Machine Learning Model
+         |
+         v
+  REAL / FAKE Prediction
+         |
+         v
+    Result Display
 ```
 
-## Installation and Setup
+## ⚙️ Installation and Setup
 
-### 1. Clone the repository
+### 1. Clone the Repository
 
-```powershell
+```bash
 git clone https://github.com/janani757/fakenewsdetector.git
 cd fakenewsdetector
 ```
 
-### 2. Create a virtual environment
+### 2. Create a Virtual Environment
 
 ```powershell
-python -m venv venv
+py -3.11 -m venv venv
+venv\Scripts\activate
 ```
 
-### 3. Activate the environment
+### 3. Install Dependencies
 
-```powershell
-.\venv\Scripts\Activate.ps1
+```bash
+pip install -r requirements.txt
 ```
 
-### 4. Install dependencies
+### 4. Run the Application
 
-```powershell
-python -m pip install -r requirements.txt
-```
-
-### 5. Run the application
-
-```powershell
+```bash
 python app.py
 ```
 
-Open the application:
+Open the application in your browser:
 
 ```text
 http://127.0.0.1:5000
 ```
 
-## Application Modules
+## 🎯 Project Objective
 
-| Module | Route |
-|---|---|
-| Home | `/` |
-| News Feed Cleaner | `/news-feed` |
-| News Impact Analyzer | `/impact-analyzer` |
+The main objective of this project is to develop an intelligent news classification application that uses machine learning and NLP techniques to identify suspicious or potentially misleading news content.
 
-## Key Learning Outcomes
+## 🔮 Future Enhancements
 
-- Practical implementation of NLP and machine learning.
-- Flask backend development.
-- REST API integration.
-- News similarity grouping.
-- Data analysis and visualization.
-- Modular application development.
-- GitHub version control and deployment workflow.
+- Multilingual fake news detection.
+- Advanced transformer-based NLP models.
+- Source credibility analysis.
+- Real-time fact-checking integration.
+- Improved explainability and prediction insights.
 
-## Project Contributions
+## ⚠️ Disclaimer
 
-The existing Fake News Detection application was extended with additional modules:
+This application is intended for educational and research purposes. Its predictions are based on learned patterns and do not independently verify the truth of a news article. Always cross-check information with reliable sources.
 
-- Personal News Feed Cleaner.
-- News Impact Analyzer.
-- Related-news grouping and duplicate identification.
-- News category and affected-group analysis.
+## 👩‍💻 Author
 
-These additions extend the existing application's functionality.
+**Janani K**
 
-## Limitations
-
-- Machine learning predictions do not independently verify factual claims.
-- URL extraction may not work with every website.
-- Model performance depends on the training dataset.
-- Impact analysis signals should be treated as decision-support information, not verified real-world outcomes.
-
-
-
-
+GitHub: [janani757](https://github.com/janani757)
 
 ---
 
-**Repository:** https://github.com/janani757/fakenewsdetector
-
-**Status:** Development and deployment preparation.
+⭐ If you find this project useful, consider giving it a star!
